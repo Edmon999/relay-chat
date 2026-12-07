@@ -30,3 +30,8 @@ Spaced repetition for concepts learned in this project, so earlier phases are no
 | Migrations: ordered files, `schema_migrations`, one transaction each     | 2026-11-25 | 1 day    | 2026-11-28 |
 | Schema design: PK, composite PK, FK + `ON DELETE`, join tables, `CHECK`  | 2026-11-25 | 1 day    | 2026-11-26 |
 | Indexes: B-tree, column order, index for real queries, cursor pagination | 2026-11-25 | 1 day    | 2026-11-26 |
+| Password hashing: argon2id, salt, why not SHA-256, `verify`              | 2026-12-07 | 1 day    | 2026-12-08 |
+| Sessions: random token, store only its hash, sessions vs JWT             | 2026-12-07 | 1 day    | 2026-12-08 |
+| Cookie flags: HttpOnly, Secure, SameSite, Max-Age                        | 2026-12-07 | 1 day    | 2026-12-08 |
+| Login safety: same 401, dummy hash for timing, unique index vs race      | 2026-12-07 | 1 day    | 2026-12-08 |
+| Fastify plugins: `app.register`, order, route vs service split           | 2026-12-07 | 1 day    | 2026-12-08 |

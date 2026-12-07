@@ -1,7 +1,7 @@
 import { PostgreSqlContainer, type StartedPostgreSqlContainer } from "@testcontainers/postgresql";
 import { Client } from "pg";
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
-import { runMigrations } from "./migration.ts";
+import { runMigrations } from "./migrations.ts";
 
 let container: StartedPostgreSqlContainer;
 let client: Client;
@@ -25,6 +25,7 @@ describe("database schema", () => {
       "002_create_rooms.sql",
       "003_create_room_members.sql",
       "004_create_messages.sql",
+      "005_create_sessions.sql",
     ]);
     expect(await runMigrations(client)).toEqual([]);
   });

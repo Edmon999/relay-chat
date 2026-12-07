@@ -1,9 +1,9 @@
 import { readdir, readFile } from "node:fs/promises";
-import type { Client } from "pg";
+import type { ClientBase } from "pg";
 
-const migrationsDir = new URL("../migrations/", import.meta.url);
+const migrationsDir = new URL("../../migrations/", import.meta.url);
 
-export async function runMigrations(client: Client): Promise<string[]> {
+export async function runMigrations(client: ClientBase): Promise<string[]> {
   await client.query(`
      CREATE TABLE IF NOT EXISTS schema_migrations (
        name       text PRIMARY KEY,
