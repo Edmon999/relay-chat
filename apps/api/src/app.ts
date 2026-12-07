@@ -1,12 +1,18 @@
 import Fastify, { type FastifyServerOptions } from "fastify";
-import type { HealthResponse } from "@super/shared";
+import type { Pool } from "pg";
+import { healthRoutes } from "./health/health.route.ts";
+import { authRoutes } from "./auth/auth.route.ts";
+import cookie from "@fastify/cookie";
 
-export function buildApp(options: FastifyServerOptions = {}) {
-  const app = Fastify(options);
+export type AppOptions = FastifyServerOptions & {
+  db: Pool;
+};
 
-  app.get("/health", async (): Promise<HealthResponse> => {
-    return { status: "ok", timestamp: new Date().toISOString() };
-  });
+export function buildApp({ db, ...fastifyOptions }: AppOptions) {
+  const app = Fastify(fastifyOptions);
+  app.register(cookie);
+  app.register(authRoutes, { db });
+  app.register(healthRoutes);
 
   return app;
 }

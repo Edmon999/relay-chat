@@ -1,6 +1,6 @@
 import { Client } from "pg";
-import { config } from "./config.ts";
-import { runMigrations } from "./migration.ts";
+import { config } from "../config.ts";
+import { runMigrations } from "./migrations.ts";
 
 const client = new Client({ connectionString: config.DATABASE_URL });
 await client.connect();

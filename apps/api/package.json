@@ -7,9 +7,11 @@
     "dev": "node --env-file-if-exists=.env --watch src/server.ts",
     "typecheck": "tsc",
     "test": "vitest run",
-    "db:migrate": "node --env-file-if-exists=.env src/migrate.ts"
+    "db:migrate": "node --env-file-if-exists=.env src/db/migrate.ts"
   },
   "dependencies": {
+    "@fastify/cookie": "^11.1.5",
+    "@node-rs/argon2": "^2.2.2",
     "@super/shared": "workspace:*",
     "fastify": "^5.12.8",
     "pg": "^8.23.1",
